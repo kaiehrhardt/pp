@@ -19,8 +19,8 @@
     "compose:prod": "docker compose -f docker-compose.prod.yml up"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@semantic-release/changelog": "7.0.0",
     "@semantic-release/commit-analyzer": "13.0.1",
     "@semantic-release/git": "11.0.1",
@@ -28,9 +28,9 @@
     "@semantic-release/npm": "13.2.0",
     "@semantic-release/release-notes-generator": "14.1.1",
     "@types/bun": "latest",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "semantic-release": "25.0.9",
     "semantic-release-helm3": "2.10.0"
   },
