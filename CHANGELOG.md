@@ -1,3 +1,16 @@
+# [3.1.0](https://github.com/kaiehrhardt/pp/compare/3.0.8...3.1.0) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency i18next to v27 ([4dfad52](https://github.com/kaiehrhardt/pp/commit/4dfad52ebf56f4a4167aae783fcb7004845ddea7))
+* **deps:** update dependency react-i18next to v18 ([f5a30a3](https://github.com/kaiehrhardt/pp/commit/f5a30a3e4d9839f31b1740278da4127ab74c11a5))
+
+
+### Features
+
+* random-card guess button with decelerating hop animation ([f4ea49e](https://github.com/kaiehrhardt/pp/commit/f4ea49ed335de47de30da3bca9b4a701a0b4ae6b))
+
 ## [3.0.8](https://github.com/kaiehrhardt/pp/compare/3.0.7...3.0.8) (2026-11-24)
 
 
