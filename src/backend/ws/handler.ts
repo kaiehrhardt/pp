@@ -59,7 +59,7 @@ export function createWebSocketHandlers(store: RoomStore, roomChannel: RoomChann
         case "vote": {
           if (participant.isSpectator || room.phase !== "voting") return;
           if (!isValidCard(message.card)) return;
-          const updated = await store.castVote(room.id, participant.id, message.card);
+          const updated = await store.castVote(room.id, participant.id, message.card, Boolean(message.random));
           if (!updated) return;
           await roomChannel.publishRoomState(await maybeAutoReveal(store, updated));
           return;

@@ -46,6 +46,11 @@ export function ParticipantTile({
   const hasVoteBadge = !participant.isSpectator;
   const showVoteBadge = hasVoteBadge && (revealed || participant.hasVoted);
   const voteValue = participant.vote !== null ? cardLabel(participant.vote) : "–";
+  // A randomly-picked vote gets a die badge in the avatar's corner — same spot language as
+  // the host crown (👑 top-right). Only shown once revealed; before that nobody else can
+  // see the value anyway (vote is null in the DTO), and the voter themself just watched
+  // the animation.
+  const showDiceBadge = Boolean(participant.voteRandom) && participant.vote !== null;
   const pickerIsOpen = pickerOpen || avatarPickerOpen;
 
   function handleKick() {
@@ -68,6 +73,11 @@ export function ParticipantTile({
           {isHost && (
             <span className="host-badge" title={t("participantTile.hostTitle")}>
               👑
+            </span>
+          )}
+          {showDiceBadge && (
+            <span className="random-vote-badge" title={t("participantTile.randomVoteTitle")}>
+              🎲
             </span>
           )}
           {isSelf && (

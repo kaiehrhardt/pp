@@ -8,6 +8,9 @@ export interface Participant {
   color: string;
   isSpectator: boolean;
   vote: Card | null;
+  // True when this vote came out of the random-card picker (see RandomCardPicker.tsx) so
+  // the reveal can mark it as a dice roll instead of a deliberate estimate.
+  voteRandom?: boolean;
   guess: number | null;
   connected: boolean;
   trophyCount: number;

@@ -82,6 +82,31 @@ describe("addParticipant", () => {
 });
 
 describe("Tier 1 setters", () => {
+  test("castVote persists the random flag and startNewRound clears it", async () => {
+    const room = await store.create();
+    const joined = await store.addParticipant(room.id, "Ada", false, "🙂");
+    if (joined === "full" || joined === "not_found") throw new Error("unexpected");
+    const id = joined.participant.id;
+
+    await store.castVote(room.id, id, 8, true);
+    let p = (await store.get(room.id))!.participants.get(id)!;
+    expect(p.vote).toBe(8);
+    expect(p.voteRandom).toBe(true);
+
+    // Re-voting normally clears the flag...
+    await store.castVote(room.id, id, 8);
+    p = (await store.get(room.id))!.participants.get(id)!;
+    expect(p.vote).toBe(8);
+    expect(p.voteRandom).toBe(false);
+
+    // ...and a new round resets both.
+    await store.castVote(room.id, id, "coffee", true);
+    await store.startNewRound(room.id);
+    p = (await store.get(room.id))!.participants.get(id)!;
+    expect(p.vote).toBeNull();
+    expect(p.voteRandom ?? false).toBeFalsy();
+  });
+
   test("castVote, castGuess, setAvatar, toggleSpectator, awardTrophy all persist", async () => {
     const room = await store.create();
     const joined = await store.addParticipant(room.id, "Ada", false, "🙂");

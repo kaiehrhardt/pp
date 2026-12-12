@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS participants (
   color        TEXT NOT NULL,
   is_spectator INTEGER NOT NULL DEFAULT 0,
   vote         TEXT,
+  vote_random  INTEGER NOT NULL DEFAULT 0,
   guess        REAL,
   connected    INTEGER NOT NULL DEFAULT 1,
   trophy_count INTEGER NOT NULL DEFAULT 0,

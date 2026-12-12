@@ -15,6 +15,7 @@ A web app for teams to estimate work together via Planning Poker in real time �
 
 - Open a room, share the link, join in seconds — no accounts, no setup
 - Fibonacci deck (1–55, plus ☕ and ?), with automatic reveal once everyone's voted
+- 🎲 Random-card guess: press the button and an accent frame hops across your cards — fast at first, slowing to a stop on one within ~4 seconds — at evaluation time such a vote shows a 🎲 badge on the avatar (like the host crown) so everyone can see it was rolled, not estimated
 - Average + closest-card recommendation shown after every reveal
 - Pick an emoji avatar when joining; spectator mode, host controls (new round, kick), automatic host handover if the host disconnects (given back on reconnect, unless the stand-in host has already acted)
 - Throw an emoji at another participant, animated flying from you to them

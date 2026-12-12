@@ -23,6 +23,7 @@
     "copyLinkCopied": "Link kopiert!",
     "copyLinkDefault": "Link kopieren",
     "recommendation": "🎯 Empfehlung: {{card}}",
+    "randomButton": "🎲 Zufallskarte",
     "newRoundButton": "Neue Runde",
     "spectatorToggleLabel": "Nur zuschauen"
   },
@@ -45,6 +46,7 @@
     "spectatorBadge": "Zuschauer",
     "kickTitle": "{{name}} kicken",
     "guessWinnerBadge": "🔮 Bester Tipp",
+    "randomVoteTitle": "Per Zufallskarte gewürfelt",
     "rpsChallengeTitle": "{{name}} zu Schnick-Schnack-Schnuck herausfordern",
     "trophyTitle": "Gewonnene Pokale: {{count}}",
     "editAvatarTitle": "Avatar ändern"
