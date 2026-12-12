@@ -38,6 +38,7 @@ interface ParticipantRow {
   color: string;
   is_spectator: number;
   vote: string | null;
+  vote_random: number;
   guess: number | null;
   connected: number;
   trophy_count: number;
@@ -108,7 +109,7 @@ async function hydrateRoom(
   if (!roomRow) return undefined;
 
   const participantsResult = await executor.execute({
-    sql: "SELECT id, token, name, color, is_spectator, vote, guess, connected, trophy_count, avatar, joined_at FROM participants WHERE room_id = ? ORDER BY joined_at ASC, id ASC",
+    sql: "SELECT id, token, name, color, is_spectator, vote, vote_random, guess, connected, trophy_count, avatar, joined_at FROM participants WHERE room_id = ? ORDER BY joined_at ASC, id ASC",
     args: [roomId],
   });
 
@@ -122,6 +123,7 @@ async function hydrateRoom(
       color: row.color,
       isSpectator: Boolean(row.is_spectator),
       vote: parseCard(row.vote),
+      voteRandom: Boolean(row.vote_random),
       guess: row.guess,
       connected: Boolean(row.connected),
       trophyCount: row.trophy_count,
@@ -149,7 +151,7 @@ function snapshotRoomFields(room: Room): string {
 }
 
 function snapshotParticipant(p: Participant): string {
-  return JSON.stringify([p.name, p.color, p.isSpectator, p.vote, p.guess, p.connected, p.trophyCount, p.avatar]);
+  return JSON.stringify([p.name, p.color, p.isSpectator, p.vote, p.voteRandom ?? false, p.guess, p.connected, p.trophyCount, p.avatar]);
 }
 
 function snapshotParticipants(room: Room): Map<string, string> {
@@ -191,11 +193,11 @@ async function persistRoom(
       joinedAt = monotonicJoinedAt;
     }
     await tx.execute({
-      sql: `INSERT INTO participants (id, room_id, token, name, color, is_spectator, vote, guess, connected, trophy_count, avatar, joined_at, version)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+      sql: `INSERT INTO participants (id, room_id, token, name, color, is_spectator, vote, vote_random, guess, connected, trophy_count, avatar, joined_at, version)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
             ON CONFLICT(id) DO UPDATE SET
               name = excluded.name, color = excluded.color, is_spectator = excluded.is_spectator,
-              vote = excluded.vote, guess = excluded.guess, connected = excluded.connected,
+              vote = excluded.vote, vote_random = excluded.vote_random, guess = excluded.guess, connected = excluded.connected,
               trophy_count = excluded.trophy_count, avatar = excluded.avatar, version = participants.version + 1`,
       args: [
         p.id,
@@ -205,6 +207,7 @@ async function persistRoom(
         p.color,
         p.isSpectator ? 1 : 0,
         serializeCard(p.vote),
+        p.voteRandom ? 1 : 0,
         p.guess,
         p.connected ? 1 : 0,
         p.trophyCount,
@@ -293,10 +296,10 @@ export class RoomStore {
 
   // Tier 1: single-statement writes, safe under arbitrary concurrent execution because
   // the SQL references each row's current value atomically — no read-then-decide window.
-  async castVote(roomId: string, participantId: string, card: Card): Promise<Room | undefined> {
+  async castVote(roomId: string, participantId: string, card: Card, random = false): Promise<Room | undefined> {
     await this.db.execute({
-      sql: "UPDATE participants SET vote = ?, version = version + 1 WHERE id = ? AND room_id = ?",
-      args: [serializeCard(card), participantId, roomId],
+      sql: "UPDATE participants SET vote = ?, vote_random = ?, version = version + 1 WHERE id = ? AND room_id = ?",
+      args: [serializeCard(card), random ? 1 : 0, participantId, roomId],
     });
     return this.get(roomId);
   }
@@ -357,7 +360,7 @@ export class RoomStore {
   async startNewRound(roomId: string): Promise<Room | undefined> {
     await this.db.batch(
       [
-        { sql: "UPDATE participants SET vote = NULL, guess = NULL, version = version + 1 WHERE room_id = ?", args: [roomId] },
+        { sql: "UPDATE participants SET vote = NULL, vote_random = 0, guess = NULL, version = version + 1 WHERE room_id = ?", args: [roomId] },
         { sql: "UPDATE rooms SET phase = 'voting', pending_host_id = NULL, version = version + 1 WHERE id = ?", args: [roomId] },
       ],
       "write",

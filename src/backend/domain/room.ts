@@ -127,8 +127,9 @@ export function toggleSpectator(participant: Participant): void {
   participant.isSpectator = !participant.isSpectator;
 }
 
-export function castVote(participant: Participant, card: Card): void {
+export function castVote(participant: Participant, card: Card, random = false): void {
   participant.vote = card;
+  participant.voteRandom = random;
 }
 
 export function castGuess(participant: Participant, value: number): void {
@@ -174,6 +175,7 @@ export function startNewRound(room: Room): void {
   room.pendingHostId = null;
   for (const participant of room.participants.values()) {
     participant.vote = null;
+    participant.voteRandom = false;
     participant.guess = null;
   }
 }

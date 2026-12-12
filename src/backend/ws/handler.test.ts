@@ -64,6 +64,24 @@ describe("message", () => {
     expect((await store.get(room.id))?.phase).toBe("voting");
   });
 
+  test("a vote with random=true is stored and flagged as a dice roll", async () => {
+    const room = await store.create();
+    const { alice } = await addTwo(room.id);
+    await handlers.message(
+      fakeSocket(room.id, alice.id),
+      JSON.stringify({ type: "vote", card: 8, random: true }),
+    );
+    const p = (await store.get(room.id))?.participants.get(alice.id);
+    expect(p?.vote).toBe(8);
+    expect(p?.voteRandom).toBe(true);
+
+    // A follow-up plain vote on the same card clears the flag again.
+    await handlers.message(fakeSocket(room.id, alice.id), JSON.stringify({ type: "vote", card: 8 }));
+    const p2 = (await store.get(room.id))?.participants.get(alice.id);
+    expect(p2?.vote).toBe(8);
+    expect(p2?.voteRandom ?? false).toBe(false);
+  });
+
   test("toggleSpectator flips the sender's spectator flag", async () => {
     const room = await store.create();
     const { alice } = await addTwo(room.id);

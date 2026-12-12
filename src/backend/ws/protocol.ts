@@ -2,7 +2,7 @@ import * as domain from "../domain/room";
 import type { Card, ChatMessage, Evaluation, Room, RpsMove, SessionEvaluation } from "../domain/types";
 
 export type ClientMessage =
-  | { type: "vote"; card: Card }
+  | { type: "vote"; card: Card; random?: boolean }
   | { type: "toggleSpectator" }
   | { type: "newRound" }
   | { type: "reaction"; to: string; emoji: string }
@@ -23,6 +23,8 @@ export interface ParticipantDTO {
   connected: boolean;
   hasVoted: boolean;
   vote: Card | null;
+  // True when the vote was picked by the random-card animation — shown as 🎲 on reveal.
+  voteRandom?: boolean;
   hasGuessed: boolean;
   guess: number | null;
   trophyCount: number;
@@ -90,6 +92,7 @@ export function toRoomStateDTO(
       connected: p.connected,
       hasVoted: p.vote !== null,
       vote: revealed || p.id === viewerId ? p.vote : null,
+      voteRandom: (p.voteRandom ?? false) && (revealed || p.id === viewerId),
       hasGuessed: p.guess !== null,
       guess: revealed || p.id === viewerId ? p.guess : null,
       trophyCount: p.trophyCount,

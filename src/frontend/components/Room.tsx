@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "../i18n/useLocale";
+import { DECK } from "../../backend/domain/deck";
 import type { JoinInfo } from "../useRoomSocket";
 import { tokenKey, useRoomSocket } from "../useRoomSocket";
 import { CardHand } from "./CardHand";
@@ -10,6 +11,7 @@ import { GuessInput } from "./GuessInput";
 import { JoinForm } from "./JoinForm";
 import { Leaderboard } from "./Leaderboard";
 import { ParticipantTile } from "./ParticipantTile";
+import { RandomCardPicker } from "./RandomCardPicker";
 import { RpsDuelOverlay } from "./RpsDuelOverlay";
 import { SessionEvaluation } from "./SessionEvaluation";
 import type { SeatPosition } from "./ThrownEmoji";
@@ -208,6 +210,14 @@ export function Room({ roomId }: RoomProps) {
       </div>
 
       <footer className="room-footer">
+        {/* The random-card button sits above the deck: an accent frame hops across these
+            very cards and votes whichever one it lands on (see RandomCardPicker). */}
+        <RandomCardPicker
+          deckLen={DECK.length}
+          label={t("room.randomButton")}
+          disabled={Boolean(self?.isSpectator) || roomState.phase !== "voting"}
+          onPick={(index) => vote(DECK[index]!, true)} // picker indexes are always < DECK.length; the flag marks it as a dice roll on reveal
+        />
         <CardHand
           selected={self?.vote ?? null}
           disabled={Boolean(self?.isSpectator) || roomState.phase !== "voting"}

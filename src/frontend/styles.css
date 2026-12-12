@@ -575,6 +575,16 @@ button:disabled {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
 }
 
+/* Die badge for a randomly-picked vote — mirrors .host-badge's corner treatment but sits
+   bottom-left so host + dice can be visible on the same avatar at once. */
+.random-vote-badge {
+  position: absolute;
+  bottom: -0.5em;
+  left: -0.5em;
+  font-size: 0.85em;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
 .avatar-edit-badge {
   position: absolute;
   bottom: -0.5em;
@@ -878,6 +888,33 @@ button:disabled {
 
 .spectator-toggle-active:hover {
   border-color: var(--accent);
+}
+
+/* Random-card picker (see RandomCardPicker.tsx): a fixed-position accent frame that hops
+   across the deck's cards. Fixed because its coordinates come from getBoundingClientRect of
+   .playing-card — viewport space by definition. pointer-events:none keeps it purely visual so
+   clicks still reach the real buttons underneath; z-index sits above the footer content but
+   below the header (20) and overlays (50+). */
+.random-card-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: calc(var(--radius-sm) + 4px);
+  border: 3px solid var(--accent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--accent) 55%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--accent) 35%, transparent);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.random-card-frame-hidden {
+  display: none;
+}
+
+/* The trigger button shares .button-secondary styling with "Copy link" & friends. */
+.random-card-button {
+  font-size: 0.9rem;
 }
 
 .card-hand {

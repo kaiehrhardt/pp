@@ -23,6 +23,7 @@
     "copyLinkCopied": "Link copied!",
     "copyLinkDefault": "Copy link",
     "recommendation": "🎯 Recommendation: {{card}}",
+    "randomButton": "🎲 Random card",
     "newRoundButton": "New round",
     "spectatorToggleLabel": "Spectator only"
   },
@@ -45,6 +46,7 @@
     "spectatorBadge": "Spectator",
     "kickTitle": "Kick {{name}}",
     "guessWinnerBadge": "🔮 Closest guess",
+    "randomVoteTitle": "Rolled with the random-card picker",
     "rpsChallengeTitle": "Challenge {{name}} to Rock-Paper-Scissors",
     "trophyTitle": "Trophies won: {{count}}",
     "editAvatarTitle": "Change avatar"

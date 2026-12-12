@@ -213,7 +213,7 @@ export function useRoomSocket(roomId: string, join: JoinInfo | null) {
     duelPending,
     activeDuel,
     duelResult,
-    vote: useCallback((card: Card) => send({ type: "vote", card }), [send]),
+    vote: useCallback((card: Card, random = false) => send({ type: "vote", card, random }), [send]),
     toggleSpectator: useCallback(() => send({ type: "toggleSpectator" }), [send]),
     newRound: useCallback(() => send({ type: "newRound" }), [send]),
     react: useCallback((to: string, emoji: string) => send({ type: "reaction", to, emoji }), [send]),
