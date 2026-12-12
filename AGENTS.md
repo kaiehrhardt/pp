@@ -33,9 +33,13 @@ This only fires on pushes to `main` (see `.github/workflows/release.yml`); commi
 
 A PR must contain exactly one commit. Don't rely on GitHub's squash-merge button — instead rebase/squash the feature branch itself down to a single commit (`git rebase -i`) before merging, so the branch already has one commit when the PR is opened/updated. The PR title must match that commit's message and follow Conventional Commits (e.g. `fix: ...`, `feat: ...`), since that's what `semantic-release` sees on `main`.
 
+## Language
+
+Always write issues and pull requests (titles, bodies, comments) in English — including issue-tracker operations via `gh`. The app itself is bilingual (German default + English toggle); that doesn't apply to repo communication.
+
 ## README maintenance
 
-Before finishing any change, check whether `README.md` still matches reality — new/changed features, scripts, prerequisites, or UI flows described in the "Try it locally" walkthrough. Update it in the same commit/PR if it's out of date; otherwise leave it alone.
+Before finishing any change, check whether `README.md` still matches reality — new/changed features, scripts, prerequisites, or UI flows described in the "Try it locally" walkthrough. Update it in the same commit/PR if it's out of date; otherwise leave it alone. This applies to **every** feature request without exception: verify README and diagrams even when the change doesn't obviously touch them — a stale doc is still a bug.
 
 The "Architecture" section's Mermaid diagrams are a structural picture of the system (components, deployment topology, cross-pod sequence flows, data model), not implementation detail — if a change adds/removes a component, changes how state is persisted or relayed (e.g. touches ADR-0003's territory), or alters the Turso schema, update the relevant diagram(s) in the same commit/PR. Validate edits by actually rendering them (e.g. `bunx @mermaid-js/mermaid-cli`) rather than eyeballing the syntax — Mermaid's sequence-diagram parser chokes on HTML-entity-escaped angle brackets (`&lt;id&gt;`) even though flowcharts tolerate them, so use plain `<id>` if a diagram needs that.
 
