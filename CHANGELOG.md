@@ -1,3 +1,9 @@
+## [3.1.2](https://github.com/kaiehrhardt/pp/compare/3.1.1...3.1.2) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependency i18next to v27.2.13 ([#84](https://github.com/kaiehrhardt/pp/issues/84)) ([4ec2ff4](https://github.com/kaiehrhardt/pp/commit/4ec2ff4932d72eda9ea1e82cf1bab9d69c74d894))
+
 ## [3.1.1](https://github.com/kaiehrhardt/pp/compare/3.1.0...3.1.1) (2026-12-22)
 
 ### Bug Fixes
