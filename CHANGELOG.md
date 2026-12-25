@@ -1,3 +1,9 @@
+## [3.1.3](https://github.com/kaiehrhardt/pp/compare/3.1.2...3.1.3) (2026-12-25)
+
+### Bug Fixes
+
+* **deps:** update all dependencies ([#85](https://github.com/kaiehrhardt/pp/issues/85)) ([c78c377](https://github.com/kaiehrhardt/pp/commit/c78c377de37be27a0dd24306c448a8c7e382b392))
+
 ## [3.1.2](https://github.com/kaiehrhardt/pp/compare/3.1.1...3.1.2) (2026-12-23)
 
 ### Bug Fixes
