@@ -31,7 +31,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "playwright": "1.66.1",
-    "semantic-release": "26.0.2",
+    "semantic-release": "26.0.3",
     "semantic-release-helm3": "2.10.0"
   },
   "peerDependencies": {
@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@libsql/client": "0.18.0",
-    "i18next": "27.2.14",
+    "i18next": "27.2.15",
     "nanoid": "6.0.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
